@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9622
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.handymanpracticeisco9622.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9622")
+  (:iri-base "https://itonami.cloud/ns/handyman-practice-isco-9622#")
+
+  (class :handyman-practice-isco-9622/ServiceRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:handyman-practice-isco-9622/DomainGovernedArtifact])
+    (:primary-key :handyman-practice-isco-9622/requestId)
+    (:required [:handyman-practice-isco-9622/requestId :handyman-practice-isco-9622/patronName :handyman-practice-isco-9622/patronProvenance :handyman-practice-isco-9622/jobDescription :handyman-practice-isco-9622/urgencyLevel :handyman-practice-isco-9622/submittedAt :handyman-practice-isco-9622/patronId])
+    (:invariant "The actor pipeline must follow the state graph :intake -> :advise -> :govern -> :decide -> :commit | :request-approval | :hold; no state may")
+    (:meaning "Orchestrator"))
+
+  (class :handyman-practice-isco-9622/WorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:handyman-practice-isco-9622/DomainGovernedArtifact])
+    (:primary-key :handyman-practice-isco-9622/workOrderId)
+    (:required [:handyman-practice-isco-9622/workOrderId :handyman-practice-isco-9622/status :handyman-practice-isco-9622/governorVerdict :handyman-practice-isco-9622/estimatedHours :handyman-practice-isco-9622/materialBudget :handyman-practice-isco-9622/requestId])
+    (:invariant "Patron provenance must be verified before any actuation; no-actuation-without-provenance is a hard invariant that cannot be overridden.")
+    (:meaning "Governor"))
+
+  (class :handyman-practice-isco-9622/MaterialHandlingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:handyman-practice-isco-9622/DomainGovernedArtifact])
+    (:primary-key :handyman-practice-isco-9622/handlingId)
+    (:required [:handyman-practice-isco-9622/handlingId :handyman-practice-isco-9622/materialType :handyman-practice-isco-9622/weightKg :handyman-practice-isco-9622/robotTaskId :handyman-practice-isco-9622/safetyCheckPassed :handyman-practice-isco-9622/handledAt :handyman-practice-isco-9622/taskId])
+    (:invariant "Advice must be generated before the governor evaluates the work order; the advise state must always precede the govern state.")
+    (:meaning "Advisor"))
+
+  (class :handyman-practice-isco-9622/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:handyman-practice-isco-9622/DomainGovernedArtifact])
+    (:primary-key :handyman-practice-isco-9622/ledgerEntryId)
+    (:required [:handyman-practice-isco-9622/ledgerEntryId :handyman-practice-isco-9622/pipelineState :handyman-practice-isco-9622/actorVerdict :handyman-practice-isco-9622/governorSignature :handyman-practice-isco-9622/recordedAt :handyman-practice-isco-9622/workOrderId])
+    (:invariant "Every pipeline state transition must produce an immutable ledger entry with a governor signature; ledger entries are append-only and never m")
+    (:meaning "Compliance"))
+
+  (class :handyman-practice-isco-9622/PatronProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:handyman-practice-isco-9622/DomainGovernedArtifact])
+    (:primary-key :handyman-practice-isco-9622/patronId)
+    (:required [:handyman-practice-isco-9622/patronId :handyman-practice-isco-9622/displayName :handyman-practice-isco-9622/provenanceToken :handyman-practice-isco-9622/totalJobsCompleted :handyman-practice-isco-9622/registeredAt])
+    (:invariant "Every robotics task involving material handling must pass the physics probe solver before execution; failed probes block task dispatch.")
+    (:meaning "Safety"))
+
+  (class :handyman-practice-isco-9622/RoboticsTask
+    (:extends [:kotoba/Resource])
+    (:implements [:handyman-practice-isco-9622/DomainGovernedArtifact])
+    (:primary-key :handyman-practice-isco-9622/taskId)
+    (:required [:handyman-practice-isco-9622/taskId :handyman-practice-isco-9622/taskType :handyman-practice-isco-9622/executionStatus :handyman-practice-isco-9622/physicsProbeResult :handyman-practice-isco-9622/startedAt :handyman-practice-isco-9622/workOrderId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A discrete robotics task assigned to the repair-support robot, linked to a work order and material handling record."))
+
+  (relation :handyman-practice-isco-9622/patronSubmittedRequests
+    (:from :handyman-practice-isco-9622/PatronProfile)
+    (:to :handyman-practice-isco-9622/ServiceRequest)
+    (:foreign-key :handyman-practice-isco-9622/patronId))
+
+  (relation :handyman-practice-isco-9622/requestGeneratedWorkOrder
+    (:from :handyman-practice-isco-9622/ServiceRequest)
+    (:to :handyman-practice-isco-9622/WorkOrder)
+    (:foreign-key :handyman-practice-isco-9622/requestId))
+
+  (relation :handyman-practice-isco-9622/workOrderAssignedRoboticsTask
+    (:from :handyman-practice-isco-9622/WorkOrder)
+    (:to :handyman-practice-isco-9622/RoboticsTask)
+    (:foreign-key :handyman-practice-isco-9622/workOrderId))
+
+  (relation :handyman-practice-isco-9622/roboticsTaskProducedHandlingRecord
+    (:from :handyman-practice-isco-9622/RoboticsTask)
+    (:to :handyman-practice-isco-9622/MaterialHandlingRecord)
+    (:foreign-key :handyman-practice-isco-9622/taskId))
+
+  (relation :handyman-practice-isco-9622/workOrderLedgerEntries
+    (:from :handyman-practice-isco-9622/WorkOrder)
+    (:to :handyman-practice-isco-9622/AuditLedgerEntry)
+    (:foreign-key :handyman-practice-isco-9622/workOrderId))
+
+  (action :handyman-practice-isco-9622/submit-service-request
+    (:target :handyman-practice-isco-9622/ServiceRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new service request from a patron, validating provenance and initiating the actor pipeline intake state."))
+
+  (action :handyman-practice-isco-9622/approve-work-order
+    (:target :handyman-practice-isco-9622/WorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a work order from the govern state to decide, applying the governor verdict and appending an audit ledger entry."))
+
+  (action :handyman-practice-isco-9622/dispatch-robotics-task
+    (:target :handyman-practice-isco-9622/RoboticsTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a robotics task to the repair-support robot for material handling or cleanup under governor supervision."))
+
+  (action :handyman-practice-isco-9622/record-material-handling
+    (:target :handyman-practice-isco-9622/MaterialHandlingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a material handling event performed by the robot, including weight, safety check, and physics probe results."))
+
+  (action :handyman-practice-isco-9622/escalate-work-order
+    (:target :handyman-practice-isco-9622/WorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves a work order into the request-approval state for human-in-the-loop intervention when the governor returns an escalate verdict."))
+
+)
