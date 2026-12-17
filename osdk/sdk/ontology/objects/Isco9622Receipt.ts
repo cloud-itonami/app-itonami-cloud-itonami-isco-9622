@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkOrder } from './WorkOrder.js';
+import type { Isco9622SchemeEntry } from './Isco9622SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuditLedgerEntry {
+export namespace Isco9622Receipt {
   export type PropertyKeys =
-    | 'actorVerdict'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorSignature'
-    | 'ledgerEntryId'
-    | 'pipelineState'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workOrderId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditedWorkOrder: $SingleLinkAccessor<WorkOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9622SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorVerdict'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorVerdict: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +70,39 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorSignature'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorSignature: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'ReceiptId'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PipelineState'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipelineState: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RootCid'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'WorkOrderId'
+     *   display name: 'VerifiedAt'
      */
-    readonly workOrderId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuditLedgerEntry, AuditLedgerEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9622Receipt, Isco9622Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
-  > = $Osdk.Instance<AuditLedgerEntry, OPTIONS, K>;
+    K extends keyof Isco9622Receipt.Props = keyof Isco9622Receipt.Props,
+  > = $Osdk.Instance<Isco9622Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
+    K extends keyof Isco9622Receipt.Props = keyof Isco9622Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuditLedgerEntry extends $ObjectTypeDefinition {
+export interface Isco9622Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuditLedgerEntry';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Isco9622Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuditLedgerEntry.ObjectSet;
-    props: AuditLedgerEntry.Props;
-    linksType: AuditLedgerEntry.Links;
-    strictProps: AuditLedgerEntry.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'AuditLedgerEntry';
-    description: 'An immutable ledger entry recording a state transition or decision within the actor pipeline for compliance and traceability.';
-    displayName: 'Audit Ledger Entry';
+    objectSet: Isco9622Receipt.ObjectSet;
+    props: Isco9622Receipt.Props;
+    linksType: Isco9622Receipt.Links;
+    strictProps: Isco9622Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9622Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9622.';
+    displayName: 'ISCO-9622 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedWorkOrder: $ObjectMetadata.Link<WorkOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9622SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorVerdict'
+       *   display name: 'CanonicalTargetId'
        */
-      actorVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +205,39 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorSignature'
+       *   display name: 'OntologyVerificationState'
        */
-      governorSignature: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'ReceiptId'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineState'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipelineState: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RootCid'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkOrderId'
+       *   display name: 'VerifiedAt'
        */
-      workOrderId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AuditLedgerEntry';
+    rid: 'ri.Isco9622Receipt';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AuditLedgerEntry = {
+export const Isco9622Receipt = {
   type: 'object',
-  apiName: 'AuditLedgerEntry',
+  apiName: 'Isco9622Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuditLedgerEntry',
+    rid: 'ri.Isco9622Receipt',
   },
-} satisfies AuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerEntry;
+} satisfies Isco9622Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9622Receipt;

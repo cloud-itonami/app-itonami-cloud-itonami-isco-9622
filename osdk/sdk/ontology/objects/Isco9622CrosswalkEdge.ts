@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RoboticsTask } from './RoboticsTask.js';
+import type { Isco9622ConceptNode } from './Isco9622ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialHandlingRecord {
+export namespace Isco9622CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handledAt'
-    | 'handlingId'
-    | 'materialType'
-    | 'robotTaskId'
-    | 'safetyCheckPassed'
-    | 'taskId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'weightKg';
+    | 'validationDigest';
 
   export interface Links {
-    readonly sourceRoboticsTask: $SingleLinkAccessor<RoboticsTask>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9622ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -63,39 +82,33 @@ export namespace MaterialHandlingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HandledAt'
+     *   display name: 'MappingRelation'
      */
-    readonly handledAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandlingId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly handlingId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotTaskId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotTaskId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyCheckPassed'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly safetyCheckPassed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TaskId'
-     */
-    readonly taskId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +121,38 @@ export namespace MaterialHandlingRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeightKg'
-     */
-    readonly weightKg: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialHandlingRecord, MaterialHandlingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9622CrosswalkEdge, Isco9622CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialHandlingRecord.Props = keyof MaterialHandlingRecord.Props,
-  > = $Osdk.Instance<MaterialHandlingRecord, OPTIONS, K>;
+    K extends keyof Isco9622CrosswalkEdge.Props = keyof Isco9622CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9622CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialHandlingRecord.Props = keyof MaterialHandlingRecord.Props,
+    K extends keyof Isco9622CrosswalkEdge.Props = keyof Isco9622CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialHandlingRecord extends $ObjectTypeDefinition {
+export interface Isco9622CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialHandlingRecord';
-  primaryKeyApiName: 'handlingId';
+  apiName: 'Isco9622CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialHandlingRecord.ObjectSet;
-    props: MaterialHandlingRecord.Props;
-    linksType: MaterialHandlingRecord.Links;
-    strictProps: MaterialHandlingRecord.StrictProps;
-    requiredProps: 'handlingId';
-    apiName: 'MaterialHandlingRecord';
-    description: 'A record of physical material movement performed by the repair-support robot under governor supervision.';
-    displayName: 'Material Handling Record';
+    objectSet: Isco9622CrosswalkEdge.ObjectSet;
+    props: Isco9622CrosswalkEdge.Props;
+    linksType: Isco9622CrosswalkEdge.Links;
+    strictProps: Isco9622CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9622CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9622 concepts to external registries.';
+    displayName: 'ISCO-9622 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,42 @@ export interface MaterialHandlingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceRoboticsTask: $ObjectMetadata.Link<RoboticsTask, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9622ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'handlingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,39 +217,33 @@ export interface MaterialHandlingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandledAt'
+       *   display name: 'MappingRelation'
        */
-      handledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandlingId'
+       *   display name: 'OntologyVerificationState'
        */
-      handlingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotTaskId'
+       *   display name: 'TargetConceptCode'
        */
-      robotTaskId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyCheckPassed'
+       *   display name: 'TargetSchemeCode'
        */
-      safetyCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TaskId'
-       */
-      taskId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,28 +256,22 @@ export interface MaterialHandlingRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeightKg'
-       */
-      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialHandlingRecord';
+    rid: 'ri.Isco9622CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'handlingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialHandlingRecord = {
+export const Isco9622CrosswalkEdge = {
   type: 'object',
-  apiName: 'MaterialHandlingRecord',
+  apiName: 'Isco9622CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'handlingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialHandlingRecord',
+    rid: 'ri.Isco9622CrosswalkEdge',
   },
-} satisfies MaterialHandlingRecord & { internalDoNotUseMetadata: { rid: string } } as MaterialHandlingRecord;
+} satisfies Isco9622CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9622CrosswalkEdge;
