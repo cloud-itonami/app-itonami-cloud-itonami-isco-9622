@@ -1,22 +1,16 @@
-export {
-  approveWorkOrder,
-  dispatchRoboticsTask,
-  escalateWorkOrder,
-  recordMaterialHandling,
-  submitServiceRequest,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  MaterialHandlingRecord,
-  PatronProfile,
-  RoboticsTask,
-  ServiceRequest,
-  WorkOrder,
+  RepositoryAnchor,
+  Isco9622ConceptNode,
+  Isco9622CrosswalkEdge,
+  Isco9622Receipt,
+  Isco9622SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
